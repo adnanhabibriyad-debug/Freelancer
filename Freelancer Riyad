@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Riyad | Digital Marketing Agency</title>
+    <!-- Google Fonts for Cool Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary-color: #3b82f6;
+            --accent-color: #10b981;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header Style */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .logo span { color: var(--accent-color); }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 20px 80px;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e3a8a 0%, var(--bg-color) 70%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .hero h1 span { color: var(--primary-color); }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Professional Logo Slider */
+        .logo-slider-container {
+            width: 100%;
+            padding: 30px 0;
+            background: rgba(30, 41, 59, 0.4);
+            border-top: 1px solid #232d3f;
+            border-bottom: 1px solid #232d3f;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .logo-slider-title {
+            text-align: center;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .logo-track {
+            display: flex;
+            width: calc(250px * 14);
+            animation: scroll 30s linear infinite;
+        }
+
+        .logo-slide {
+            width: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-muted);
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+
+        .logo-slide:hover {
+            opacity: 1;
+            color: var(--primary-color);
+        }
+
+        .logo-slide i {
+            font-size: 28px;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-250px * 7)); }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        /* Services Section */
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+        .section-title span { color: var(--accent-color); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* Cool Service Card Styling */
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Thumbnail Image Placeholder */
+        .thumbnail {
+            width: 100%;
+            height: 200px;
+            background: #475569;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: 0.5s;
+        }
+
+        .service-card:hover .thumbnail img {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content i {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .card-content h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .features-list {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .features-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-list li i {
+            font-size: 14px;
+            color: var(--accent-color);
+            margin-bottom: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--card-bg);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            font-size: 18px;
+        }
+
+        .info-item i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .info-item a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .info-item a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #0b0f19;
+            border-top: 1px solid #232d3f;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 34px; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Freelancer <span>Riyad</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn" style="padding: 8px 20px; font-size: 14px;">Free Consultation</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Skyrocket Your Business Growth with <span>Digital Marketing</span></h1>
+        <p>I am Riyad, a professional Digital Marketing Expert. Ready to double your sales through target-driven Facebook, Google, YouTube Ads, and Advanced SEO strategies.</p>
+        <a href="#services" class="btn">Explore My Services</a>
+    </section>
+
+    <!-- Professional Logo Slider Cover Section -->
+    <div class="logo-slider-container">
+        <div class="logo-slider-title">Expertise Across Major Channels & Platforms</div>
+        <div class="logo-track">
+            <!-- First Set of Slides -->
+            <div class="logo-slide"><i class="fab fa-facebook"></i> Facebook Ads</div>
+            <div class="logo-slide"><i class="fab fa-instagram"></i> Instagram Business</div>
+            <div class="logo-slide"><i class="fab fa-google"></i> Google Analytics</div>
+            <div class="logo-slide"><i class="fab fa-youtube"></i> YouTube Growth</div>
+            <div class="logo-slide"><i class="fab fa-linkedin"></i> LinkedIn B2B</div>
+            <div class="logo-slide"><i class="fab fa-tiktok"></i> TikTok Marketing</div>
+            <div class="logo-slide"><i class="fab fa-pinterest"></i> Pinterest Business</div>
+            
+            <!-- Duplicated Set for Seamless Continuous Infinite Scroll loop -->
+            <div class="logo-slide"><i class="fab fa-facebook"></i> Facebook Ads</div>
+            <div class="logo-slide"><i class="fab fa-instagram"></i> Instagram Business</div>
+            <div class="logo-slide"><i class="fab fa-google"></i> Google Analytics</div>
+            <div class="logo-slide"><i class="fab fa-youtube"></i> YouTube Growth</div>
+            <div class="logo-slide"><i class="fab fa-linkedin"></i> LinkedIn B2B</div>
+            <div class="logo-slide"><i class="fab fa-tiktok"></i> TikTok Marketing</div>
+            <div class="logo-slide"><i class="fab fa-pinterest"></i> Pinterest Business</div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="services-container">
+        <h2 class="section-title">My Expert <span>Services</span></h2>
+        
+        <div class="services-grid">
+            
+            <!-- Service 1: Facebook Ads -->
+            <div class="service-card">
+                <div class="thumbnail">
+                    <span class="badge">Meta Ads</span>
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Facebook and Instagram Marketing">
+                </div>
+                <div class="card-content">
+                    <i class="fab fa-facebook"></i>
+                    <h3>Facebook & Instagram Campaigns</h3>
+                    <p>Boost your revenue and brand value using precise audience targeting and compelling ad copy designs.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Custom & Lookalike Audience Setup</li>
+                        <li><i class="fas fa-check-circle"></i> Pixel & Conversion API Setup</li>
+                        <li><i class="fas fa-check-circle"></i> Retargeting Ads Campaign</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 2: YouTube Marketing -->
+            <div class="service-card">
+                <div class="thumbnail">
+                    <span class="badge">Video SEO</span>
+                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=600&q=80" alt="YouTube Marketing and Advertising">
+                </div>
+                <div class="card-content">
+                    <i class="fab fa-youtube"></i>
+                    <h3>YouTube Marketing & Growth</h3>
+                    <p>Grow video views and channel subscribers organically, or build a brand using skippable/non-skippable ads.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Video SEO & Keyword Research</li>
+                        <li><i class="fas fa-check-circle"></i> YouTube In-Stream Ads Management</li>
+                        <li><i class="fas fa-check-circle"></i> Complete Channel Optimization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 3: Google Ads -->
+            <div class="service-card">
+                <div class="thumbnail">
+                    <span class="badge">PPC Expert</span>
+                    <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?auto=format&fit=crop&w=600&q=80" alt="Google PPC Ads Management">
+                </div>
+                <div class="card-content">
+                    <i class="fab fa-google"></i>
+                    <h3>Google PPC & Search Ads</h3>
+                    <p>Drive high-converting buyer traffic directly through Google Search, Display Networks, and Merchant Center.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Google Search & Display Ads</li>
+                        <li><i class="fas fa-check-circle"></i> Performance Max (PMax) Campaigns</li>
+                        <li><i class="fas fa-check-circle"></i> Negative Keyword Blocking</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 4: SEO -->
+            <div class="service-card">
+                <div class="thumbnail">
+                    <span class="badge">Rank #1</span>
+                    <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f311?auto=format&fit=crop&w=600&q=80" alt="Search Engine Optimization">
+                </div>
+                <div class="card-content">
+                    <i class="fas fa-search"></i>
+                    <h3>Search Engine Optimization (SEO)</h3>
+                    <p>Rank your website on the first page of Google to attract recurring, high-intent organic traffic for free.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> On-Page & Off-Page SEO</li>
+                        <li><i class="fas fa-check-circle"></i> Technical SEO & Speed Optimization</li>
+                        <li><i class="fas fa-check-circle"></i> High-Quality Authority Backlinks</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 5: Advanced Social Media Marketing -->
+            <div class="service-card">
+                <div class="thumbnail">
+                    <span class="badge">Data Driven</span>
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Advanced Social Media Analytics Matrix">
+                </div>
+                <div class="card-content">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Advanced SMM & Brand Scaling</h3>
+                    <p>Execute conversion-focused frameworks on LinkedIn, TikTok, and Pinterest leveraging high-ROI parameters.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Multi-Platform Funnel Framework Architecture</li>
+                        <li><i class="fas fa-check-circle"></i> Demographic Analysis & ROAS Tracking Matrix</li>
+                        <li><i class="fas fa-check-circle"></i> High-Intent B2B Account Lead Generation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 6: Adaptive Social Media Post & Cover Design -->
+            <div class="service-card">
+                <div class="thumbnail">
+                    <span class="badge">Creative Kit</span>
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80" alt="Social Media Graphic Layout Design">
+                </div>
+                <div class="card-content">
+                    <i class="fas fa-palette"></i>
+                    <h3>Creative Post & Brand Cover Design</h3>
+                    <p>Captivate audiences with stunning, responsive layouts optimized for modern platform algorithm metrics.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> High-CTR Ad Image & Carousel Asset Designs</li>
+                        <li><i class="fas fa-check-circle"></i> Adaptive Covers Optimized for Desktop & Mobile</li>
+                        <li><i class="fas fa-check-circle"></i> Unified Aesthetics & Cohesive Brand Kit Guides</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Let's Discuss Your <span>Business Growth</span>!</h2>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 30px;">Ready to initiate a highly profitable marketing campaign for your brand? Get in touch with me today.</p>
+        
+        <div class="contact-info">
+            <div class="info-item"><i class="fas fa-envelope"></i> <a href="mailto:info@freelancerriyad.com">info@freelancerriyad.com</a></div>
+            <div class="info-item"><i class="fas fa-phone-alt"></i> +880 1831519609</div>
+            <div class="info-item"><i class="fab fa-whatsapp"></i> <a href="https://wa.me/8801831519609" target="_blank">Chat on WhatsApp</a></div>
+        </div>
+        <br><br>
+        <a href="mailto:info@freelancerriyad.com" class="btn">Send an Email</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Freelancer Riyad. All rights reserved. Designed for Digital Excellence.</p>
+    </footer>
+
+</body>
+</html>
